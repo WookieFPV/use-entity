@@ -26,6 +26,7 @@ export const createEntityStoreTanstack = <T extends IdItem>(initialState?: T[]) 
 		selector: K,
 	): [SelectorReturn<K>, EntityStateAdapter<T, T["id"]>];
 
+	// biome-ignore lint/correctness/noComponentHookFactories: the factory runs once per store at module level, so the hook identity is stable
 	function useEntity<K extends SelectorKey>(selector: K = "all" as K) {
 		const entityState = useStore(store, selectors[selector] as () => SelectorReturn<K>);
 
